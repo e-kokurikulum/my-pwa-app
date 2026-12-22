@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aplikasi Web Saya</title>
+  
+  <!-- Pautan Manifest PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0056b3">
+  
+  <!-- Sokongan iOS (Safari) untuk Layar Penuh -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="App Saya">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/168X9zCIekW-Mz5E8l6AdoqIUQUq7eW8x">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    iframe {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh; /* Memastikan tinggi tepat pada pelayar telefon */
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe 
+    src="https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbzSg7TwrdhHxbeI8xeuQvRt7VLhLNc6hdfmH1yHnel_iDv80dYNfYpooYgSm6iPbCxq/exec" 
+    allow="camera; microphone; geolocation; fullscreen; clipboard-read; clipboard-write"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-downloads">
+  </iframe>
+
+  <script>
+    // Mendaftar Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker berjaya didaftarkan:', reg.scope))
+          .catch((err) => console.log('Ralat Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
