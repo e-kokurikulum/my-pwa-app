@@ -1,6 +1,6 @@
 {
-  "name": "Aplikasi Web Saya",
-  "short_name": "App Saya",
+  "name": "e-kokurikulum",
+  "short_name": "e-Kokurikulum",
   "description": "Aplikasi PWA berasaskan Google Apps Script",
   "start_url": "./index.html",
   "display": "standalone",
